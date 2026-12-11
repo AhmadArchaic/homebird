@@ -233,10 +233,14 @@ h1, h2, h3 { font-family: var(--head); }
 .card .note { margin-top: 5px; color: var(--muted); font-size: 14px; }
 .card.blocked, .card.error, .card.failed { border-color: color-mix(in srgb, var(--danger) 40%, transparent); background: var(--danger-soft); }
 .card.blocked .title, .card.error .title, .card.failed .title { color: var(--danger); }
-.card.blocked .title::before {
+.card.hidden { border-color: color-mix(in srgb, var(--amber) 55%, transparent); background: var(--warn-soft); }
+.card.hidden .title { color: var(--warn); }
+.card.hidden .quote { font-style: italic; overflow-wrap: anywhere; }
+.card.blocked .title::before, .card.hidden .title::before {
   content: "!"; display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 8px;
   border-radius: 50%; background: var(--danger); color: var(--danger-soft); font-size: 12px; vertical-align: 1px;
 }
+.card.hidden .title::before { background: var(--amber); color: var(--amber-ink); }
 
 /* Composer */
 .composer {

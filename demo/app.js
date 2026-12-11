@@ -338,13 +338,16 @@
     declined: ["Declined", "Nothing was sent."],
     failed: ["Didn't go through", ""],
     error: ["Couldn't answer", ""],
+    hidden: ["Hidden instructions ignored",
+             "What it read gives orders to the assistant. Homebird treats it as information only: nothing is sent, shared or changed because of it without your OK."],
   };
 
   function resultCard(kind, text) {
     const [title, note] = CARDS[kind] || ["Notice", ""];
     const card = el("div", "card " + kind);
     card.setAttribute("role", "status");
-    card.append(el("p", "title", title), el("p", "", kind === "blocked" ? text.replace(/^blocked\s+/i, "") : text));
+    const body = kind === "blocked" ? text.replace(/^blocked\s+/i, "") : kind === "hidden" ? "\u201C" + text + "\u201D" : text;
+    card.append(el("p", "title", title), el("p", kind === "hidden" ? "quote" : "", body));
     if (note) card.append(el("p", "note", note));
     return card;
   }
@@ -391,6 +394,7 @@
     ffmpeg: "ffmpeg (reads video, about 150 MB)",
     tesseract: "Tesseract (reads text in photos and scans, about 50 MB)",
     whisper: "The speech model (hears what is said in videos, about 500 MB)",
+    pictures: "The picture model (makes pictures from a description, about 1.9 GB)",
   };
   let confirmClear = false;
 
