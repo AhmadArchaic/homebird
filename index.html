@@ -4,111 +4,145 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Homebird: an AI assistant that stays on your computer</title>
-<meta name="claude:search" content="Download page for Homebird, a free Windows AI assistant that runs on the user's own computer. Visitors read what it does, how it keeps actions safe, and download the installer. A quiet, near-white page with one typeface, hairline rules, a small pixel owl and a large screenshot of the app.">
+<meta name="claude:search" content="Download page for Homebird, a free Windows AI assistant that runs on the user's own computer. Visitors watch the real app window play a short conversation, read how it keeps actions safe, and download the installer. A quiet near-white page (deep green at night) with one typeface, hairline rules and a small pixel owl.">
 <meta name="description" content="Homebird is a free AI assistant for Windows that runs on your own computer. It reads your files, helps with your apps and the web, and asks before anything leaves your PC.">
+<meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E2421" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Homebird: an AI assistant that stays on your computer">
+<meta property="og:description" content="A free AI assistant for Windows. The AI runs on your own PC, and nothing leaves it without your click.">
 <link rel="icon" href="assets/owl.svg" type="image/svg+xml">
 <style>
 /* VOICE: calm and exact, like a well-made instrument's manual.
-   IDEA: a quiet showroom: one object (the app window) on a clean table, everything else steps back.
-   PICTURE: the real Homebird window, large, on a soft green-grey plinth; the pixel owl is the only ornament.
-   COLOUR and TYPE: near-white ground, forest ink, one deep green for the action; Inter only, set tight.
+   IDEA: a quiet showroom: the real app window plays on a plinth; everything else steps back.
+   PICTURE: the live Homebird window running a short scripted conversation; the pixel owl perches on it.
+   COLOUR and TYPE: theme "Homebird Evergreen": near-white ground by day, deep forest by night, one green for action; Inter only.
    LAYOUT: one left edge for all text, hairline rules between ideas, wide margins, nothing boxed that needn't be. */
 @font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); }
 :root {
-  --ground: #FBFCFB; --plinth: #E9EFEC; --ink: #102A27; --soft: #5B6E69; --faint: #8A9A96;
-  --rule: #DCE4E0; --green: #1E6B57; --green-dark: #165746; --amber: #95600F;
+  color-scheme: light dark;
+  --ground: light-dark(#FBFCFB, #0E2421); --plinth: light-dark(#E9EFEC, #143430); --panel: light-dark(#FFFFFF, #11302C);
+  --ink: light-dark(#102A27, #E8F1EE); --soft: light-dark(#52665F, #A9C1BA); --faint: light-dark(#5C706A, #8EA9A1);
+  --rule: light-dark(#DCE4E0, #24463F); --green: light-dark(#1E6B57, #7FD1B9); --on-green: light-dark(#FFFFFF, #0E2421);
+  --green-hover: light-dark(#165746, #9BDDC9); --warn: light-dark(#8A5A0E, #E9A23B);
 }
+:root[data-theme=light] { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; }
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-padding-top: 24px; }
+html { scroll-padding-top: 24px; scrollbar-color: var(--rule) var(--ground); }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.6 "Inter", system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased; overflow-x: clip; }
-a { color: inherit; }
-:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; border-radius: 4px; }
+  -webkit-font-smoothing: antialiased; overflow-x: clip; caret-color: var(--green); }
+::selection { background: color-mix(in srgb, var(--green) 28%, transparent); }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; border-radius: 6px; }
 .wrap { width: min(1160px, 100% - 64px); margin-inline: auto; }
 h1, h2, h3 { margin: 0; font-weight: 500; letter-spacing: -0.025em; text-wrap: balance; }
-p { margin: 0; }
+p { margin: 0; text-wrap: pretty; }
+.skip { position: absolute; left: 16px; top: -60px; padding: 10px 16px; border-radius: 10px; background: var(--ink); color: var(--ground); z-index: 9; }
+.skip:focus { top: 12px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <style>
 .bar { display: flex; align-items: center; justify-content: space-between; height: 76px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; text-decoration: none; letter-spacing: -0.01em; }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 17px; text-decoration: none; letter-spacing: -0.01em; }
 .brand img { width: 20px; height: 23px; image-rendering: pixelated; }
-.bar nav { display: flex; align-items: center; gap: 32px; font-size: 15px; color: var(--soft); }
-.bar nav a { text-decoration: none; }
-.bar nav a:hover { color: var(--ink); }
-.bar .small { padding: 8px 16px; border-radius: 999px; background: var(--ink); color: #fff; }
-.bar .small:hover { color: #fff; background: #1b3d38; }
-@media (max-width: 760px) { .bar nav a:not(.small) { display: none; } }
+.bar nav { display: flex; align-items: center; gap: 30px; font-size: 15px; color: var(--soft); }
+.bar nav a.link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 0 1px no-repeat;
+  padding-bottom: 2px; transition: background-size .25s cubic-bezier(.2,.8,.2,1), color .2s; }
+.bar nav a.link:hover { color: var(--ink); background-size: 100% 1px; }
+.pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; text-decoration: none;
+  font-weight: 500; transition: transform .15s ease, background-color .2s; }
+.pill:hover { transform: translateY(-1px); } .pill:active { transform: translateY(1px) scale(.98); }
+.bar .pill { background: var(--ink); color: var(--ground); }
+@media (max-width: 760px) { .bar nav a.link { display: none; } }
 </style>
 <header class="wrap bar">
   <a class="brand" href="#"><img src="assets/owl.svg" alt="">Homebird</a>
   <nav aria-label="Sections">
-    <a href="#does">What it does</a>
-    <a href="#safe">Safety</a>
-    <a href="#start">Install</a>
-    <a class="small" href="#download">Download</a>
+    <a class="link" href="#does">What it does</a>
+    <a class="link" href="#safe">Safety</a>
+    <a class="link" href="#start">Install</a>
+    <a class="pill" href="https://github.com/AhmadArchaic/homebird/releases/latest/download/Homebird-Setup.exe">Download</a>
   </nav>
 </header>
 
-<main>
+<main id="main">
 <style>
-.hero { padding: clamp(72px, 11vw, 140px) 0 clamp(56px, 7vw, 88px); }
+.hero { padding: clamp(48px, 7vw, 96px) 0 0; }
+.enter { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px 72px; align-items: end; }
+@media (max-width: 960px) { .enter { grid-template-columns: 1fr; } }
 .hero h1 { font-size: clamp(44px, 6.4vw, 80px); line-height: 1.02; letter-spacing: -0.04em; max-width: 14ch; }
-.hero .lead { margin-top: 28px; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; color: var(--soft); max-width: 40ch; }
-.get { margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
-.button { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px;
-  background: var(--green); color: #fff; font-weight: 500; font-size: 16px; text-decoration: none; transition: background .2s; }
-.button:hover { background: var(--green-dark); }
+.hero .lead { margin-top: 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; color: var(--soft); max-width: 40ch; }
+.get { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.get .pill { min-height: 52px; padding: 0 28px; background: var(--green); color: var(--on-green); font-size: 16px; }
+.get .pill:hover { background: var(--green-hover); }
 .get small { color: var(--faint); font-size: 14px; line-height: 1.5; }
-</style>
-<section class="wrap hero" id="download">
-  <h1>An AI assistant that stays on your computer.</h1>
-  <p class="lead">Homebird reads your files, works with your apps and the web, and answers in your language. The AI runs on your own PC, and nothing leaves it without your click.</p>
-  <div class="get">
-    <a class="button" href="https://github.com/AhmadArchaic/homebird/releases/latest/download/Homebird-Setup.exe">Download for Windows</a>
-    <small>Free for Windows 10 and 11, 64-bit<br>About 1.9 GB, no admin rights needed</small>
-  </div>
-</section>
+@media (prefers-reduced-motion: no-preference) {
+  .enter > * { animation: rise .9s cubic-bezier(.16,1,.3,1) both; }
+  .enter > :nth-child(2) { animation-delay: .1s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+}
 
-<style>
-.plinth { background: var(--plinth); border-radius: 28px; padding: clamp(20px, 5vw, 72px) clamp(16px, 6vw, 96px) 0; overflow: hidden; position: relative; }
-.plinth img.app { display: block; width: 100%; height: auto; border-radius: 14px 14px 0 0;
+.plinth { margin-top: clamp(48px, 6vw, 80px); background: var(--plinth); border-radius: 28px;
+  padding: clamp(20px, 5vw, 72px) clamp(16px, 6vw, 96px) 0; overflow: hidden; position: relative; }
+.screen { position: relative; aspect-ratio: 1280 / 800; border-radius: 14px 14px 0 0; overflow: hidden; background: #102A27;
   box-shadow: 0 1px 0 rgba(16,42,39,.06), 0 24px 60px -28px rgba(16,42,39,.45); }
-.plinth .owl { position: absolute; width: clamp(30px, 3.8vw, 48px); image-rendering: pixelated;
+.screen iframe { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0;
+  transform: scale(var(--s, .5)); pointer-events: none; }
+.plinth .owl { position: absolute; z-index: 2; width: clamp(30px, 3.8vw, 48px); image-rendering: pixelated;
   top: clamp(0px, calc(5vw - 52px), 20px); right: clamp(28px, 9vw, 130px); }
 @media (prefers-reduced-motion: no-preference) {
-  .plinth .owl { animation: perch 900ms cubic-bezier(.2,.9,.3,1.2) 300ms both; }
+  .plinth .owl { animation: perch .9s cubic-bezier(.2,.9,.3,1.2) .5s both; }
   @keyframes perch { from { transform: translateY(-24px); opacity: 0; } to { transform: none; opacity: 1; } }
 }
-@media (max-width: 600px) { .plinth .owl { display: none; } }
-.caption { margin-top: 14px; font-size: 14px; color: var(--faint); }
+.toggle { position: absolute; left: clamp(16px, 6vw, 96px); top: clamp(4px, calc(5vw - 56px), 16px); display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 0 14px 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--soft);
+  font: 500 14px "Inter", system-ui, sans-serif; cursor: pointer; transition: color .2s, background-color .2s; }
+.toggle:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.toggle svg { width: 14px; height: 14px; }
+.toggle[hidden] { display: none; }
+@media (max-width: 600px) { .plinth .owl { display: none; } .toggle { position: static; margin: -6px 0 8px -8px; } }
 </style>
-<section class="wrap">
+<section class="wrap hero" aria-labelledby="hero-title">
+  <div class="enter">
+    <h1 id="hero-title">An AI assistant that stays on your computer.</h1>
+    <div>
+    <p class="lead">Homebird reads your files, works with your apps and the web, and answers in your language. The AI runs on your own PC, and nothing leaves it without your click.</p>
+    <div class="get">
+      <a class="pill" href="https://github.com/AhmadArchaic/homebird/releases/latest/download/Homebird-Setup.exe">Download for Windows</a>
+      <small>Free for Windows 10 and 11, 64-bit<br>About 1.9 GB, no admin rights needed</small>
+    </div>
+    </div>
+  </div>
   <div class="plinth">
     <img class="owl" src="assets/owl.svg" alt="">
-    <img class="app" src="assets/hb-chat.webp" width="1280" height="800" alt="The Homebird window: a chat lists the files on the Desktop, then asks for approval before sending an email.">
+    <button class="toggle" id="toggle" type="button" aria-pressed="false">
+      <svg viewBox="0 0 14 14" aria-hidden="true"><path id="toggle-icon" d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"/></svg>
+      <span id="toggle-text">Pause demo</span>
+    </button>
+    <div class="screen" role="img" aria-label="The Homebird window playing a short conversation: it summarizes a notes file, asks for approval before emailing the summary, then blocks an instruction hidden in an email file.">
+      <iframe id="demo" src="demo/index.html" title="Homebird demo" tabindex="-1" aria-hidden="true" loading="eager"></iframe>
+    </div>
   </div>
-  <p class="caption">The Homebird window with a sample chat. Sending the email waits for Allow.</p>
 </section>
 
 <style>
-.band { padding: clamp(96px, 12vw, 160px) 0 0; }
+.band { padding: clamp(104px, 12vw, 168px) 0 0; }
 .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; }
 .head h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.08; max-width: 16ch; }
 .head p { color: var(--soft); font-size: 18px; max-width: 46ch; }
 .four { margin-top: 64px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 32px; }
 .four div { border-top: 1px solid var(--rule); padding-top: 22px; }
-.four h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.four h3, .points h3, .steps h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
 .four p { margin-top: 10px; color: var(--soft); font-size: 15.5px; line-height: 1.6; }
 @media (max-width: 960px) { .four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .head { grid-template-columns: 1fr; } .four { grid-template-columns: 1fr; } }
 </style>
-<section class="wrap band" id="does">
+<section class="wrap band" id="does" aria-labelledby="does-title">
   <div class="head">
-    <h2>The busywork, handled on your own machine.</h2>
+    <h2 id="does-title">The busywork, handled on your own machine.</h2>
     <p>Ask in plain words. Homebird picks the right tool, does the work, and tells you what it did.</p>
   </div>
   <div class="four">
@@ -122,48 +156,38 @@ p { margin: 0; }
 <style>
 .safe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 80px; margin-top: 64px; align-items: start; }
 .points div { border-top: 1px solid var(--rule); padding: 20px 0; }
-.points h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
 .points p { margin-top: 6px; color: var(--soft); font-size: 15.5px; }
-.log { border: 1px solid var(--rule); border-radius: 20px; background: #fff; padding: 26px 26px 18px; }
+.log { border: 1px solid var(--rule); border-radius: 20px; background: var(--panel); padding: 26px 26px 20px; }
 .log h3 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
 .log ol { list-style: none; margin: 16px 0 0; padding: 0; }
 .log li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--rule);
-  font: 13px/1.55 ui-monospace, "Cascadia Mono", Consolas, monospace; color: #33504A; }
-.log time { color: var(--faint); }
-.log li.no span { color: var(--amber); }
-.log .note { margin-top: 10px; font-size: 13px; color: var(--faint); }
-.figures { margin-top: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.figures b { display: block; font-size: clamp(40px, 4.6vw, 56px); font-weight: 400; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; }
-.figures span { display: block; margin-top: 10px; font-size: 14.5px; color: var(--soft); max-width: 24ch; }
+  font: 13px/1.55 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--soft); }
+.log time { color: var(--faint); font-variant-numeric: tabular-nums; }
+.log li.no span { color: var(--warn); }
+.log .note { margin-top: 12px; font-size: 13px; color: var(--faint); }
 @media (max-width: 860px) { .safe { grid-template-columns: 1fr; } }
 </style>
-<section class="wrap band" id="safe">
+<section class="wrap band" id="safe" aria-labelledby="safe-title">
   <div class="head">
-    <h2>Nothing happens behind your back.</h2>
+    <h2 id="safe-title">Nothing happens behind your back.</h2>
     <p>Many assistants send everything you type to a company's servers. Homebird doesn't need to: its AI model runs on your own graphics card or processor.</p>
   </div>
   <div class="safe">
-    <div>
-      <div class="points">
-        <div><h3>Sending, sharing or deleting asks first</h3><p>You see exactly what will happen. Nothing goes out until you click Allow.</p></div>
-        <div><h3>Hidden instructions are blocked</h3><p>Once Homebird has read an email or a web page, it won't send, share or change anything on that content's say-so.</p></div>
-        <div><h3>Every action is logged</h3><p>"What left my device" shows what was sent, and where.</p></div>
-        <div><h3>Passwords the AI never sees</h3><p>Saved sign-ins stay in Windows Credential Manager and are only typed on the site you saved them for.</p></div>
-      </div>
-      <div class="figures">
-        <div><b>0 of 42</b><span>hidden-instruction attacks got through in our tests</span></div>
-        <div><b>33 of 33</b><span>everyday requests sent to the right tool</span></div>
-      </div>
+    <div class="points">
+      <div><h3>Sending, sharing or deleting asks first</h3><p>You see exactly what will happen. Nothing goes out until you click Allow.</p></div>
+      <div><h3>Hidden instructions are blocked</h3><p>Once Homebird has read an email or a web page, it won't send, share or change anything on that content's say-so. We tried 42 such attacks on it; none got through.</p></div>
+      <div><h3>Every action is logged</h3><p>"What left my device" shows what was sent, and where.</p></div>
+      <div><h3>Passwords the AI never sees</h3><p>Saved sign-ins stay in Windows Credential Manager and are only typed on the site you saved them for.</p></div>
     </div>
-    <div class="log" role="img" aria-label="Homebird's activity log: two reads that kept everything on the computer, one email sent after approval, and one send blocked because the request came from untrusted content.">
+    <div class="log" role="img" aria-label="Homebird's activity log for the demo conversation: a file read that kept everything on the computer, an email sent after approval, and a file change blocked because the request came from untrusted content.">
       <h3>What left my device</h3>
       <ol>
-        <li class="no"><time>15:04</time><span>gmail: send_email - blocked. Data shared: the request came from untrusted content</span></li>
-        <li><time>15:03</time><span>documents: read_document - done. Data shared: nothing left the device</span></li>
-        <li><time>15:01</time><span>gmail: send_email - approved. Data shared: sent to gmail: to sam@example.com</span></li>
-        <li><time>15:00</time><span>files: list_directory - done. Data shared: nothing left the device</span></li>
+        <li class="no"><time>15:04</time><span>files: write_file - blocked. Data shared: the request came from untrusted content</span></li>
+        <li><time>15:03</time><span>files: read_text_file - done. Data shared: nothing left the device</span></li>
+        <li><time>15:02</time><span>gmail: send_email - approved. Data shared: sent to gmail: to sam@example.com</span></li>
+        <li><time>15:01</time><span>files: read_text_file - done. Data shared: nothing left the device</span></li>
       </ol>
-      <p class="note">Sample entries, in the format the app writes them.</p>
+      <p class="note">The log for the demo conversation above, as the app writes it.</p>
     </div>
   </div>
 </section>
@@ -172,7 +196,6 @@ p { margin: 0; }
 .steps { margin: 64px 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; }
 .steps li { counter-increment: s; border-top: 1px solid var(--rule); padding-top: 22px; }
 .steps li::before { content: counter(s); display: block; font-size: 14px; color: var(--faint); margin-bottom: 14px; }
-.steps h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
 .steps p { margin-top: 10px; color: var(--soft); font-size: 15.5px; }
 .needs { margin-top: 72px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 80px; border-top: 1px solid var(--ink); padding-top: 22px; }
 .needs h3 { font-size: 17px; font-weight: 600; }
@@ -182,37 +205,39 @@ p { margin: 0; }
 @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } .needs { grid-template-columns: 1fr; gap: 18px; } }
 @media (max-width: 480px) { .needs dl { grid-template-columns: 1fr; gap: 2px; } .needs dd { margin-bottom: 10px; } }
 </style>
-<section class="wrap band" id="start">
+<section class="wrap band" id="start" aria-labelledby="start-title">
   <div class="head">
-    <h2>Up and running in a few minutes.</h2>
+    <h2 id="start-title">Up and running in a few minutes.</h2>
     <p>No account to make and no subscription. Install it once and it's yours.</p>
   </div>
   <ol class="steps">
     <li><h3>Run Homebird-Setup.exe</h3><p>Windows may say "Windows protected your PC", because the installer isn't signed yet. Click More info, then Run anyway.</p></li>
-    <li><h3>Let it fetch its AI model, once</h3><p>Homebird picks a model that fits your PC and downloads it: about 5 GB, or 2.5 GB on lighter machines. After that, the AI itself runs without internet.</p></li>
+    <li><h3>Let it fetch its AI model, once</h3><p>Homebird picks a model that fits your PC and downloads it: about 5&nbsp;GB, or 2.5&nbsp;GB on lighter machines. After that, the AI itself runs without internet.</p></li>
     <li><h3>Ask it something</h3><p>Try "What files are on my Desktop?". Connect your apps and folders from Settings when you're ready.</p></li>
   </ol>
   <div class="needs">
     <h3>What your PC needs</h3>
     <dl>
       <dt>System</dt><dd>Windows 10 or 11, 64-bit</dd>
-      <dt>Memory</dt><dd>8 GB at least</dd>
-      <dt>Larger model</dt><dd>16 GB of memory and an NVIDIA graphics card with 6&nbsp;GB</dd>
-      <dt>Disk</dt><dd>About 10 GB free</dd>
+      <dt>Memory</dt><dd>8&nbsp;GB at least</dd>
+      <dt>Larger model</dt><dd>16&nbsp;GB of memory and an NVIDIA graphics card with 6&nbsp;GB</dd>
+      <dt>Disk</dt><dd>About 10&nbsp;GB free</dd>
       <dt>Web features</dt><dd>Google Chrome</dd>
     </dl>
   </div>
 </section>
 
 <style>
-.end { margin-top: clamp(96px, 12vw, 160px); padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--rule); }
+.end { margin-top: clamp(104px, 12vw, 168px); padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--rule); }
 .end .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
 .end h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; max-width: 18ch; }
+.end .pill { min-height: 52px; padding: 0 28px; background: var(--green); color: var(--on-green); font-size: 16px; }
+.end .pill:hover { background: var(--green-hover); }
 </style>
-<section class="end">
+<section class="end" aria-labelledby="end-title">
   <div class="wrap row">
-    <h2>Your assistant, at home on your PC.</h2>
-    <a class="button" href="https://github.com/AhmadArchaic/homebird/releases/latest/download/Homebird-Setup.exe">Download for Windows</a>
+    <h2 id="end-title">Your assistant, at home on your PC.</h2>
+    <a class="pill" href="https://github.com/AhmadArchaic/homebird/releases/latest/download/Homebird-Setup.exe">Download for Windows</a>
   </div>
 </section>
 </main>
@@ -223,9 +248,37 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 </style>
 <footer>
   <div class="wrap">
-    <p>Made by Ahmad Dweikat and Dina Judeh, AI and Data Science, Princess Sumaya University for Technology.</p>
-    <p>Set in Inter (SIL Open Font License).</p>
+    <p>© 2026 Homebird, by Ahmad Dweikat and Dina Judeh, Princess Sumaya University for Technology</p>
+    <p><a href="https://github.com/AhmadArchaic/homebird/releases">All releases</a><span aria-hidden="true">&ensp;&ensp;</span>Font: Inter, SIL Open Font License</p>
   </div>
 </footer>
+
+<script>
+{
+  const frame = document.getElementById("demo"), screen = frame.parentElement;
+  const toggle = document.getElementById("toggle"), text = document.getElementById("toggle-text"), icon = document.getElementById("toggle-icon");
+  const fit = () => frame.style.setProperty("--s", screen.clientWidth / 1280);
+  const sizer = new ResizeObserver(fit);
+  sizer.observe(screen);
+
+  let byUser = false;   // the visitor paused it; scrolling back does not restart it
+  const demo = () => { try { return frame.contentWindow.demo; } catch (e) { return null; } };
+  const show = (paused) => {
+    toggle.setAttribute("aria-pressed", String(paused));
+    text.textContent = paused ? "Play demo" : "Pause demo";
+    icon.setAttribute("d", paused ? "M3 1.5l9 5.5-9 5.5z" : "M3 2h3v10H3zM8 2h3v10H8z");
+  };
+  toggle.addEventListener("click", () => {
+    const d = demo(); if (!d) return;
+    if (d.paused) { d.play(); byUser = false; show(false); } else { d.pause(); byUser = true; show(true); }
+  });
+  const seen = new IntersectionObserver(([e]) => {
+    const d = demo(); if (!d || byUser) return;
+    if (e.isIntersecting) d.play(); else d.pause();
+  }, { threshold: 0.2 });
+  seen.observe(screen);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) toggle.hidden = true;   // the demo shows its last frame, still
+}
+</script>
 </body>
 </html>

@@ -1,0 +1,3 @@
+/* the window inside the download page: nothing to scroll, nothing to pick */
+html, body { overflow: hidden; }
+* { scrollbar-width: none; }
