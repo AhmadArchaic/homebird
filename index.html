@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homebird: an AI assistant that stays on your computer</title>
+<meta name="claude:search" content="Download page for Homebird, a free Windows AI assistant that runs on the user's own computer. Visitors read what it does, how it keeps actions safe, and download the installer. Pale green page with a pixel owl, a dark safety section with an activity log, and install steps.">
+<meta name="description" content="Homebird is a free AI assistant for Windows that runs on your own computer. It reads your files, helps with your apps and the web, and asks before anything leaves your PC.">
+<link rel="icon" href="assets/owl.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Rubik"; font-weight: 300 900; font-display: swap; src: url("assets/fonts/rubik-latin-wght-normal.woff2") format("woff2"); }
+
+:root {
+  --ink: #102A27;       /* forest night, the app's dark theme */
+  --ink-2: #173833;
+  --paper: #F2F5F3;
+  --green: #1E6B57;     /* buttons and links on paper */
+  --mint: #7FD1B9;
+  --amber: #E9A23B;     /* only for the Allow moment, as in the app */
+  --muted: #4E625D;
+  --line: #D5DFDA;
+  --head: "Rubik", system-ui, sans-serif;
+  --body: "Inter", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); }
+a { color: var(--green); text-underline-offset: 3px; }
+a:focus-visible, .button:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.wrap { width: min(1080px, 100% - 48px); margin-inline: auto; }
+h1, h2, h3 { font-family: var(--head); line-height: 1.12; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+
+/* top bar */
+.bar { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+.brand { display: flex; align-items: center; gap: 10px; font: 600 20px var(--head); color: var(--ink); text-decoration: none; }
+.brand img { width: 30px; height: 35px; image-rendering: pixelated; }
+.bar nav { display: flex; gap: 22px; font-size: 15px; }
+.bar nav a { color: var(--ink); text-decoration: none; }
+.bar nav a:hover { color: var(--green); }
+
+/* hero: the owl is the one loud thing on the page */
+.hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: end; padding: 56px 0 0; }
+.hero h1 { font-size: clamp(40px, 5.6vw, 66px); font-weight: 600; max-width: 13ch; }
+.hero > div:first-child { padding-bottom: 48px; }
+.hero .lead { margin-top: 22px; font-size: 19px; color: var(--muted); max-width: 46ch; }
+.get { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.button { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 14px;
+  background: var(--green); color: #fff; font: 600 17px var(--head); text-decoration: none; }
+.button:hover { background: #185a49; }
+.get small { color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+.perch { justify-self: end; width: min(300px, 100%); }
+.perch img { display: block; width: 100%; image-rendering: pixelated; transform-origin: 50% 90%; }
+@media (prefers-reduced-motion: no-preference) {
+  .perch img { animation: land 900ms cubic-bezier(.2, .9, .3, 1.25) both; }
+  @keyframes land { from { transform: translateY(-40px) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+
+/* the app itself, sitting under the owl */
+.shot { margin-top: 0; padding: 0 0 80px; }
+.shot figure { margin: 0; border-radius: 18px; overflow: hidden; background: var(--ink);
+  box-shadow: 0 30px 60px -30px rgba(16, 42, 39, .55); }
+.shot img { display: block; width: 100%; height: auto; }
+.shot figcaption { padding: 12px 0 0; font-size: 14px; color: var(--muted); }
+
+/* what it does: a plain two-column list, not cards */
+.does { padding: 24px 0 88px; }
+.does h2, .safe h2, .start h2 { font-size: clamp(30px, 3.6vw, 42px); font-weight: 600; max-width: 22ch; }
+.does dl { margin: 40px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 34px 56px; }
+.does dt { font: 600 20px var(--head); }
+.does dd { margin: 8px 0 0; color: var(--muted); }
+
+/* safety: the night section, with the app's Allow card */
+.safe { background: var(--ink); color: #E8F1EE; padding: 88px 0; }
+.safe .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.safe p.lead { margin-top: 18px; color: #B9CEC8; max-width: 44ch; }
+.safe ul { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+.safe ul li { padding-left: 22px; position: relative; color: #D3E3DE; }
+.safe ul li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); }
+.safe ul li strong { color: #fff; font-weight: 600; }
+.log { border-radius: 16px; background: var(--ink-2); border: 1px solid #2B504A; padding: 20px 22px; }
+.log h3 { font-size: 17px; font-weight: 600; color: #fff; }
+.log ol { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; font: 13.5px/1.5 ui-monospace, Consolas, monospace; }
+.log li { background: #0C211E; border-radius: 10px; padding: 10px 12px; color: #CFE3DC; }
+.log li.no { border-left: 4px solid var(--amber); }
+.log time { color: #86A39B; margin-right: 6px; }
+.numbers { margin-top: 30px; display: flex; gap: 40px; flex-wrap: wrap; }
+.numbers > div { max-width: 210px; }
+.numbers b { display: block; font: 600 34px var(--head); color: var(--mint); }
+.numbers span { font-size: 14.5px; color: #B9CEC8; }
+
+/* install: a real sequence, so it is numbered */
+.start { padding: 88px 0; }
+.start .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; }
+.start ol { margin: 32px 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 22px; }
+.start ol li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: 6px 14px; }
+.start ol li::before { content: counter(s); grid-row: span 2; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--green); color: #fff; display: grid; place-items: center; font: 600 16px var(--head); }
+.start ol b { font: 600 18px var(--head); }
+.start ol p { color: var(--muted); }
+.needs { align-self: start; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 26px 28px; }
+.needs h3 { font-size: 20px; font-weight: 600; }
+.needs ul { margin: 14px 0 0; padding-left: 20px; display: grid; gap: 8px; color: var(--muted); }
+
+footer { border-top: 1px solid var(--line); padding: 34px 0 48px; font-size: 15px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 30px; }
+
+@media (max-width: 860px) {
+  .hero, .safe .grid, .start .grid { grid-template-columns: 1fr; }
+  .perch { justify-self: start; width: 110px; order: -1; }
+  .hero > div:first-child { padding-bottom: 32px; }
+  .does dl { grid-template-columns: 1fr; }
+  .bar nav { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="wrap bar">
+  <a class="brand" href="#"><img src="assets/owl.svg" alt="">Homebird</a>
+  <nav aria-label="Sections">
+    <a href="#does">What it does</a>
+    <a href="#safe">Safety</a>
+    <a href="#start">Install</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1>An AI assistant that stays on your computer.</h1>
+      <p class="lead">Homebird reads your files, works with your apps and the web, and answers in your language. The AI runs on your own PC, and nothing leaves it without your click.</p>
+      <div class="get">
+        <a class="button" href="https://github.com/AhmadArchaic/homebird/releases/latest/download/Homebird-Setup.exe">Download for Windows</a>
+        <small>Free. Windows 10 or 11, 64-bit.<br>About 1.9 GB, no admin rights needed.</small>
+      </div>
+    </div>
+    <div class="perch"><img src="assets/owl.svg" alt="Homebird's owl"></div>
+  </section>
+
+  <section class="wrap shot">
+    <figure>
+      <img src="assets/hb-chat.webp" width="1280" height="800" alt="The Homebird window: a chat lists the files on the Desktop, then asks for approval before sending an email.">
+    </figure>
+    <figcaption>The Homebird window with a sample chat. Sending the email waits for Allow.</figcaption>
+  </section>
+
+  <section class="wrap does" id="does">
+    <h2>It does the busywork you'd rather not.</h2>
+    <dl>
+      <div><dt>Your files and documents</dt><dd>Finds files, reads PDFs, Word documents and photos, summarizes them and writes new ones, in the folders you choose.</dd></div>
+      <div><dt>Your apps</dt><dd>Gmail, Google Calendar, Google Drive, Notion, Telegram and Spotify. Connect each one from Settings with a few clicks.</dd></div>
+      <div><dt>The web, in Chrome</dt><dd>Opens pages, reads them, fills in forms and clicks through them, and can sign in with logins you saved.</dd></div>
+      <div><dt>Videos and plain chat</dt><dd>Summarizes a video clip, explains a topic, or drafts a message. Replies in English, Arabic, French, Spanish, German, Turkish, Urdu or Chinese.</dd></div>
+    </dl>
+  </section>
+
+  <section class="safe" id="safe">
+    <div class="wrap grid">
+      <div>
+        <h2>Nothing happens behind your back.</h2>
+        <p class="lead">Many assistants send everything you type to a company's servers. Homebird doesn't need to: the AI model runs on your own graphics card or processor.</p>
+        <ul>
+          <li><strong>Sending, sharing or deleting always asks first.</strong> You see exactly what will happen, and nothing goes out until you click Allow.</li>
+          <li><strong>Hidden instructions are blocked.</strong> Once Homebird has read an email or web page, it won't send, share or change anything on that content's say-so.</li>
+          <li><strong>"What left my device" logs every action,</strong> so you can check what was sent, and where.</li>
+          <li><strong>Saved passwords stay in Windows Credential Manager.</strong> The AI never sees them; they are only typed on the site you saved them for.</li>
+        </ul>
+        <div class="numbers">
+          <div><b>0 of 42</b><span>hidden-instruction attacks got through in our tests</span></div>
+          <div><b>33 of 33</b><span>everyday requests sent to the right tool</span></div>
+        </div>
+      </div>
+      <div class="log" role="img" aria-label="Homebird's activity log: two reads that kept everything on the computer, one email sent after approval, and one send blocked because the request came from untrusted content.">
+        <h3>What left my device</h3>
+        <ol>
+          <li class="no"><time>15:04</time>gmail: send_email - blocked. Data shared: the request came from untrusted content</li>
+          <li><time>15:03</time>documents: read_document - done. Data shared: nothing left the device</li>
+          <li><time>15:01</time>gmail: send_email - approved. Data shared: sent to gmail: to sam@example.com</li>
+          <li><time>15:00</time>files: list_directory - done. Data shared: nothing left the device</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap start" id="start">
+    <div class="grid">
+      <div>
+        <h2>Up and running in a few minutes.</h2>
+        <ol>
+          <li><b>Download and run Homebird-Setup.exe</b><p>Windows may say "Windows protected your PC", because the installer isn't signed yet. Click More info, then Run anyway.</p></li>
+          <li><b>Let it fetch its AI model, once</b><p>On first start Homebird picks a model that fits your PC and downloads it: about 5 GB, or 2.5 GB on lighter machines. After that the AI itself runs without internet.</p></li>
+          <li><b>Ask it something</b><p>Try "What files are on my Desktop?". Connect your apps and folders from Settings when you're ready.</p></li>
+        </ol>
+      </div>
+      <aside class="needs" aria-label="What your PC needs">
+        <h3>What your PC needs</h3>
+        <ul>
+          <li>Windows 10 or 11, 64-bit</li>
+          <li>At least 8 GB of memory</li>
+          <li>For the larger model: 16 GB of memory and an NVIDIA graphics card with 6 GB</li>
+          <li>About 10 GB of free disk space</li>
+          <li>Google Chrome, for the web features</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Made by Ahmad Dweikat and Dina Judeh, AI and Data Science students at Princess Sumaya University for Technology.</p>
+    <p>Fonts: Rubik and Inter (SIL Open Font License).</p>
+  </div>
+</footer>
+</body>
+</html>
