@@ -334,7 +334,7 @@
   }
 
   const CARDS = {
-    blocked: ["Blocked", "Nothing was sent. This is recorded in What left my device."],
+    blocked: ["Blocked", "Nothing was sent. This is recorded in What left my computer."],
     declined: ["Declined", "Nothing was sent."],
     failed: ["Didn't go through", ""],
     error: ["Couldn't answer", ""],

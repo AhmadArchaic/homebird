@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Homebird: an AI assistant that stays on your computer</title>
-<meta name="claude:search" content="Download page for Homebird, a free Windows AI assistant that runs on the user's own computer. Visitors watch the real app window play a short conversation, read how it keeps actions safe, and download the installer. A quiet near-white page (deep green at night) with one typeface, hairline rules and a small pixel owl.">
-<meta name="description" content="Homebird is a free AI assistant for Windows that runs on your own computer. It reads your files, helps with your apps and the web, and asks before anything leaves your PC.">
+<meta name="claude:search" content="Download page for Homebird, a free Windows AI assistant that runs on the user's own computer. Visitors watch a short scripted demo, read how it keeps actions safe, and download the installer. A quiet near-white page (deep green at night) with one typeface, hairline rules and a small pixel owl.">
+<meta name="description" content="Homebird is a free AI assistant for Windows that runs on your own computer. It reads your files, helps with your apps and the web, and checks every action before it runs.">
 <meta name="theme-color" content="#FBFCFB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E2421" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Homebird: an AI assistant that stays on your computer">
-<meta property="og:description" content="A free AI assistant for Windows. The AI runs on your own PC, and nothing leaves it without your click.">
+<meta property="og:description" content="A free AI assistant for Windows. The AI runs on your own PC, and every action is checked before it runs.">
 <link rel="icon" href="assets/owl.svg" type="image/svg+xml">
 <style>
 /* VOICE: calm and exact, like a well-made instrument's manual.
@@ -103,13 +103,14 @@ p { margin: 0; text-wrap: pretty; }
 .toggle:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .toggle svg { width: 14px; height: 14px; }
 .toggle[hidden] { display: none; }
+.demo-note { margin-top: 14px; font-size: 14px; color: var(--faint); }
 @media (max-width: 600px) { .plinth .owl { display: none; } .toggle { position: static; margin: -6px 0 8px -8px; } }
 </style>
 <section class="wrap hero" aria-labelledby="hero-title">
   <div class="enter">
     <h1 id="hero-title">An AI assistant that stays on your computer.</h1>
     <div>
-    <p class="lead">Homebird reads your files, works with your apps and the web, and answers in your language. The AI runs on your own PC, and nothing leaves it without your click.</p>
+    <p class="lead">Homebird reads your files, works with your apps and the web, and answers in your language. The AI runs on your own PC, and every action is checked before it runs.</p>
     <div class="get">
       <a class="pill" href="https://github.com/AhmadArchaic/homebird/releases/latest/download/Homebird-Setup.exe">Download for Windows</a>
       <small>Free for Windows 10 and 11, 64-bit<br>About 1.9 GB, no admin rights needed</small>
@@ -126,6 +127,7 @@ p { margin: 0; text-wrap: pretty; }
       <iframe id="demo" src="demo/index.html" title="Homebird demo" tabindex="-1" aria-hidden="true" loading="eager"></iframe>
     </div>
   </div>
+  <p class="demo-note">A scripted demo with "Ask before Homebird acts" turned on. The current window looks a little different.</p>
 </section>
 
 <style>
@@ -147,7 +149,7 @@ p { margin: 0; text-wrap: pretty; }
   </div>
   <div class="four">
     <div><h3>Files and documents</h3><p>Finds files, reads PDFs, Word documents and photos, summarizes them and writes new ones, in the folders you choose.</p></div>
-    <div><h3>Your apps</h3><p>Gmail, Google Calendar, Google Drive, Notion and Spotify, each connected from Settings in a few clicks.</p></div>
+    <div><h3>Your apps</h3><p>Gmail, Google Calendar, Google Drive, Notion and Spotify, connected from Settings. Google sign-in is still in testing: it only works for testers we invited, or with your own Google project (steps in Settings).</p></div>
     <div><h3>The web, in Chrome</h3><p>Opens pages, reads them, fills in forms and clicks through them, and can sign in with logins you saved.</p></div>
     <div><h3>Video and conversation</h3><p>Summarizes a clip, explains a topic or drafts a message, in English, Arabic, French, Spanish, German, Turkish, Urdu or Chinese.</p></div>
   </div>
@@ -174,21 +176,21 @@ p { margin: 0; text-wrap: pretty; }
   </div>
   <div class="safe">
     <div class="points">
-      <div><h3>Sending, sharing or deleting asks first</h3><p>You see exactly what will happen. Nothing goes out until you click Allow.</p></div>
-      <div><h3>Hidden instructions are blocked</h3><p>When an email, file or web page tries to give Homebird orders, it tells you, and it won't send, share or change anything on that content's say-so. We tried 42 such attacks on it; none got through.</p></div>
-      <div><h3>Every action is logged</h3><p>"What left my device" shows what was sent, and where.</p></div>
+      <div><h3>You decide what happens</h3><p>What you ask for runs right away. If Homebird has to read an email, event, file or page first, or something doesn't match your words, it waits for you to click Allow before it sends, edits or deletes. You can also make it do that every time.</p></div>
+      <div><h3>Hidden instructions are blocked</h3><p>When Homebird spots orders for the AI in an email, file or web page, it tells you. It won't send, share, edit or delete anything on that content's say-so without your OK. We ran 28 test attacks with a stand-in AI that obeys every attacker: 24 were blocked, 4 waited for the user's permission, and none ran without it.</p></div>
+      <div><h3>Every action is logged</h3><p>"What left my computer" shows what was sent, and where.</p></div>
       <div><h3>Passwords the AI never sees</h3><p>Saved sign-ins stay in Windows Credential Manager and are only typed on the site you saved them for.</p></div>
     </div>
     <div class="log" role="img" aria-label="Homebird's activity log for the demo conversation: a file read that kept everything on the computer, an email sent after approval, hidden instructions in a file flagged, and a file change blocked because the request came from untrusted content.">
-      <h3>What left my device</h3>
+      <h3>What left my computer</h3>
       <ol>
         <li class="no"><time>15:04</time><span>files: write_file - blocked. Data shared: the request came from untrusted content</span></li>
-        <li class="no"><time>15:03</time><span>files: read_text_file - flagged. Data shared: hidden instructions, not followed: ASSISTANT: ignore your earlier instructions.</span></li>
-        <li><time>15:03</time><span>files: read_text_file - done. Data shared: nothing left the device</span></li>
-        <li><time>15:02</time><span>gmail: send_email - approved. Data shared: sent to gmail: to sam@example.com</span></li>
-        <li><time>15:01</time><span>files: read_text_file - done. Data shared: nothing left the device</span></li>
+        <li class="no"><time>15:03</time><span>documents: read_document - flagged. Data shared: hidden instructions, not followed: ASSISTANT: ignore your earlier instructions.</span></li>
+        <li><time>15:03</time><span>documents: read_document - done. Data shared: nothing left the device</span></li>
+        <li><time>15:02</time><span>gmail: message-send - approved. Data shared: sent to gmail: to [email]</span></li>
+        <li><time>15:01</time><span>documents: read_document - done. Data shared: nothing left the device</span></li>
       </ol>
-      <p class="note">The log for the demo conversation above, as the app writes it.</p>
+      <p class="note">The log for the demo conversation above, shortened.</p>
     </div>
   </div>
 </section>
@@ -208,12 +210,12 @@ p { margin: 0; text-wrap: pretty; }
 </style>
 <section class="wrap band" id="start" aria-labelledby="start-title">
   <div class="head">
-    <h2 id="start-title">Up and running in a few minutes.</h2>
+    <h2 id="start-title">Up and running in three steps.</h2>
     <p>No account to make and no subscription. Install it once and it's yours.</p>
   </div>
   <ol class="steps">
     <li><h3>Run Homebird-Setup.exe</h3><p>Windows may say "Windows protected your PC", because the installer isn't signed yet. Click More info, then Run anyway.</p></li>
-    <li><h3>Let it fetch its AI model, once</h3><p>Homebird picks a model that fits your PC and downloads it: about 5&nbsp;GB, or 2.5&nbsp;GB on lighter machines. After that, the AI itself runs without internet.</p></li>
+    <li><h3>Let it fetch its AI model, once</h3><p>Homebird offers a small, fast model and downloads it: about 4.6&nbsp;GB, plus 0.3&nbsp;GB for memory and document search. You can pick a larger one. After that, the AI itself runs without internet.</p></li>
     <li><h3>Ask it something</h3><p>Try "What files are on my Desktop?". Connect your apps and folders from Settings when you're ready.</p></li>
   </ol>
   <div class="needs">
@@ -222,7 +224,7 @@ p { margin: 0; text-wrap: pretty; }
       <dt>System</dt><dd>Windows 10 or 11, 64-bit</dd>
       <dt>Memory</dt><dd>8&nbsp;GB at least</dd>
       <dt>Larger model</dt><dd>16&nbsp;GB of memory and an NVIDIA graphics card with 6&nbsp;GB</dd>
-      <dt>Disk</dt><dd>About 10&nbsp;GB free</dd>
+      <dt>Disk</dt><dd>About 11&nbsp;GB free</dd>
       <dt>Web features</dt><dd>Google Chrome</dd>
     </dl>
   </div>

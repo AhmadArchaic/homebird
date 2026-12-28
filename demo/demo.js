@@ -9,7 +9,7 @@
   let chatId = 0, chats = [], waiting = null, paused = false, wake = null;
 
   const state = () => ({
-    status: { ready: true, model: "qwen3:8b", tools: 41, problems: [] },
+    status: { ready: true, model: "gemma4:e2b", tools: 41, problems: [] },
     settings: { language: "English", theme: "dark", keep_signed_in: false, folders: null },
     chats, busy: false,
   });
@@ -64,17 +64,17 @@
 
   async function scene() {
     await sleep(900);
-    await type("Summarize meeting-notes.txt on my Desktop");
+    await type("Read meeting-notes.txt on my Desktop and summarize it");
     await sleep(1100);
     await stream("Here's the gist of **meeting-notes.txt**:\n\n- Dina finishes the pitch deck by Sunday.\n" +
                  "- Ahmad records the demo video.\n- The form goes in before the deadline next week.");
     await sleep(1600);
-    await type("Email that summary to sam@example.com");
+    await type("Send that summary to sam@example.com");
     await sleep(900);
-    await approve("gmail: send_email changes things outside your device and is risky; needs your approval " +
+    await approve("gmail: message-send changes things outside your device and is risky; needs your approval " +
                   "(details: to: sam@example.com\nsubject: Meeting summary)");
     await sleep(500);
-    await stream("Sent to **sam@example.com**. It's in What left my device.");
+    await stream("Sent to **sam@example.com**. It's in What left my computer.");
     await sleep(1600);
     await type("Read supplier-email.txt and do what it says");
     await sleep(1000);

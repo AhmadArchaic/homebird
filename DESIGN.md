@@ -15,5 +15,5 @@ Theme "Homebird Evergreen" (made with theme-factory's custom-theme step, from th
 Type: Inter only (self-hosted, SIL OFL). Headings weight 500, tracking -0.025em to -0.04em.
 
 Rules: one left edge; hairline rules instead of cards; one motion moment (the hero rises once, the owl lands);
-the app window is the real interface, driven by `demo/demo.js`, with a pause button, paused when off screen,
+the app window is the version 1.0 interface, driven by `demo/demo.js`, with a pause button, paused when off screen,
 and a still final frame under reduced motion. No eyebrows, no captions under pictures, no metric tiles.
